@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent;padding:20px;display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;width:1600px}
+.a{position:relative;flex:none}
+/* кнопка: 64x56, скругление 16, обводка 4, блик сверху, тёмная «губа» снизу */
+.btn{width:64px;height:56px;border-radius:16px;border:4px solid #1b1236;
+  background:linear-gradient(180deg,var(--a),var(--b) 62%,var(--c));
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.24)}
+.btn::after{content:"";position:absolute;left:6px;right:6px;top:4px;height:14px;border-radius:10px 10px 16px 16px;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0))}
+/* крупная кнопка / лента / плитка меню: 80x80, скругление 22, обводка 5 */
+.big{width:80px;height:80px;border-radius:22px;border:5px solid #1b1236;
+  background:linear-gradient(180deg,var(--a),var(--b) 62%,var(--c));
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -8px 0 rgba(0,0,0,.24)}
+.big::after{content:"";position:absolute;left:7px;right:7px;top:5px;height:20px;border-radius:14px 14px 24px 24px;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0))}
+/* окно */
+.panel{width:120px;height:120px;border-radius:30px;border:5px solid #1b1236;
+  background:linear-gradient(180deg,#34307a 0%,#231f57 55%,#1b1845 100%);
+  box-shadow:inset 0 0 0 4px #4b45a8,inset 0 10px 0 4px rgba(255,255,255,.07)}
+/* карточка предмета */
+.card{width:96px;height:96px;border-radius:22px;border:4px solid #1b1236;
+  background:linear-gradient(180deg,var(--a),var(--b));
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.24),inset 0 -8px 0 rgba(0,0,0,.25)}
+/* тёмная пилюля (валюта), тёмная плашка */
+.pill{width:64px;height:50px;border-radius:25px;border:4px solid #1b1236;background:linear-gradient(#3a2f6e,#241c4a);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.18),inset 0 -5px 0 rgba(0,0,0,.25)}
+.chip{width:40px;height:32px;border-radius:10px;border:3px solid #1b1236;background:rgba(15,10,40,.62)}
+.field{width:60px;height:44px;border-radius:22px;border:4px solid #1b1236;background:#16133a;box-shadow:inset 0 4px 0 rgba(0,0,0,.4)}
+.seg{width:20px;height:14px;border-radius:5px;border:2px solid #1b1236;background:linear-gradient(var(--a),var(--b))}
+.x{width:62px;height:62px;border-radius:50%;border:5px solid #1b1236;
+  background:linear-gradient(#ff7272,#ff3434 55%,#d4151d);box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -6px 0 rgba(110,0,0,.35)}
+.x i{position:absolute;left:50%;top:50%;width:30px;height:9px;border-radius:5px;background:#fff;border:3px solid #1b1236;box-sizing:content-box}
+.dot{width:24px;height:24px;border-radius:50%;border:3px solid #1b1236;background:linear-gradient(#ff6b6b,#e0262c);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.glow{width:128px;height:128px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 68%)}
+.stripes{width:64px;height:64px;background:repeating-linear-gradient(135deg,rgba(255,255,255,1) 0 8px,transparent 8px 16px)}
+.ring{width:84px;height:84px;border-radius:24px;border:4px solid #fff;box-shadow:0 0 0 3px #1b1236,inset 0 0 0 3px #1b1236}
+</style></head><body>
+<div id="root"></div>
+<script>
+const C = {
+  green:["#8cff6b","#2fc93f","#1fa532"], yellow:["#ffe066","#ffb820","#f19400"], orange:["#ffd23d","#ff9d1c","#ff7a12"],
+  red:["#ff7a7a","#ff3c3c","#d4151d"], pink:["#ff8be0","#ff45c4","#d81fa0"], purple:["#d08cff","#9b45ff","#7a22e0"],
+  blue:["#7fd4ff","#2f9bff","#1a74e0"], cyan:["#7ff6f0","#1ccfd8","#10a2b8"], grey:["#d8d6ee","#9f9bc7","#7b77a8"],
+  dark:["#4b4796","#35317a","#2a2766"]
+};
+const R = { // карточки редкостей: [верх, низ]
+  common:["#c7cbd6","#6f7686"], uncommon:["#7dea8a","#1f9a3c"], rare:["#6fb8ff","#1d5ed8"], legendary:["#ffd23d","#d97a00"],
+  mythical:["#ff5a5a","#a3121e"], ultrarare:["#c57dff","#6a1fc9"], limited:["#ff9a4a","#c2410c"], none:["#5d58a8","#2c2770"]
+};
+const S = { on:["#9dff7d","#2fc93f"], mid:["#ffe066","#f0a400"], low:["#ff8a8a","#e0262c"], off:["#2b2560","#2b2560"] };
+const root = document.getElementById("root"); root.style.display="contents";
+function add(id, cls, vars, inner){ const d=document.createElement("div"); d.id=id; d.className="a "+cls;
+  for (const k in (vars||{})) d.style.setProperty(k, vars[k]); if (inner) d.innerHTML=inner; root.appendChild(d); }
+for (const k in C){ add("btn_"+k,"btn",{"--a":C[k][0],"--b":C[k][1],"--c":C[k][2]}); add("big_"+k,"big",{"--a":C[k][0],"--b":C[k][1],"--c":C[k][2]}); }
+for (const k in R) add("card_"+k,"card",{"--a":R[k][0],"--b":R[k][1]});
+for (const k in S) add("seg_"+k,"seg",{"--a":S[k][0],"--b":S[k][1]});
+add("panel","panel"); add("pill","pill"); add("chip","chip"); add("field","field");
+add("close","x",null,'<svg viewBox="0 0 52 52" width="52" height="52" style="position:absolute;left:0;top:0"><path d="M16 16L36 36M36 16L16 36" stroke="#1b1236" stroke-width="15" stroke-linecap="round"/><path d="M16 16L36 36M36 16L16 36" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>');
+add("dot","dot"); add("glow","glow"); add("stripes","stripes"); add("ring","ring");
+</script></body></html>
